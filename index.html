@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Goal Tracker</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="app-header">
+			<div class="brand">
+				<span class="brand-icon">🎯</span>
+				<div class="brand-text">
+					<h1>Goal Tracker</h1>
+					<p>Catat, capai, dan rayakan setiap tujuanmu.</p>
+				</div>
+			</div>
+		</header>
+
+		<main class="app-main">
+			<section class="card card-input" aria-label="Tambah tujuan baru">
+				<h2>Tambah Tujuan</h2>
+				<form id="goal-form">
+					<div class="field-group">
+						<label for="goal-title">Nama Tujuan</label>
+						<input id="goal-title" name="title" type="text" placeholder="Contoh: Baca 12 buku tahun ini" required />
+					</div>
+					<div class="field-row">
+						<div class="field-group">
+							<label for="goal-category">Kategori (opsional)</label>
+							<input id="goal-category" name="category" type="text" placeholder="Kesehatan, Belajar, Finansial..." />
+						</div>
+						<div class="field-group">
+							<label for="goal-deadline">Deadline (opsional)</label>
+							<input id="goal-deadline" name="deadline" type="date" />
+						</div>
+					</div>
+					<div class="field-group">
+						<label for="goal-notes">Catatan (opsional)</label>
+						<textarea id="goal-notes" name="notes" rows="2" placeholder="Langkah kecil yang perlu kamu lakukan..."></textarea>
+					</div>
+					<div class="form-actions">
+						<button type="submit" class="btn primary">Tambah Tujuan</button>
+						<button type="button" id="clear-all" class="btn ghost" title="Hapus semua tujuan">Reset Semua</button>
+					</div>
+				</form>
+			</section>
+
+			<section class="card card-progress" aria-label="Ringkasan progres tujuan">
+				<div class="progress-header">
+					<h2>Progres Kamu</h2>
+					<span id="progress-percentage" class="progress-percentage">0%</span>
+				</div>
+				<div class="progress-bar" aria-hidden="true">
+					<div class="progress-bar-fill" id="progress-bar-fill"></div>
+				</div>
+				<div class="progress-stats" aria-live="polite">
+					<span><strong id="count-completed">0</strong> selesai</span>
+					<span><strong id="count-pending">0</strong> aktif</span>
+					<span><strong id="count-total">0</strong> total</span>
+				</div>
+			</section>
+
+			<section class="card card-list" aria-label="Daftar tujuan">
+				<div class="list-header">
+					<h2>Daftar Tujuan</h2>
+					<div class="filters">
+						<button class="chip active" data-filter="all">Semua</button>
+						<button class="chip" data-filter="active">Aktif</button>
+						<button class="chip" data-filter="completed">Selesai</button>
+					</div>
+				</div>
+				<ul id="goal-list" class="goal-list" aria-live="polite"></ul>
+				<p id="empty-state" class="empty-state">Belum ada tujuan. Mulai dengan menambahkan satu di atas ✨</p>
+			</section>
+		</main>
+
+		<footer class="app-footer">
+			<p>Data tujuan disimpan secara lokal di browser kamu.</p>
+		</footer>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
